@@ -43,6 +43,43 @@ npm pack
 
 ## 安装
 
+### 从 GitHub 安装（推荐）
+
+```bash
+pi install git:github.com/OoadaioO/pi-statusline
+```
+
+指定分支、tag 或 commit：
+
+```bash
+pi install git:github.com/OoadaioO/pi-statusline@main
+pi install git:github.com/OoadaioO/pi-statusline@v0.1.0
+```
+
+也可以直接使用 GitHub URL：
+
+```bash
+pi install https://github.com/OoadaioO/pi-statusline
+```
+
+临时试用（不写入 settings）：
+
+```bash
+pi -e git:github.com/OoadaioO/pi-statusline
+```
+
+更新已安装的 git 包：
+
+```bash
+pi update --extensions
+```
+
+卸载：
+
+```bash
+pi remove git:github.com/OoadaioO/pi-statusline
+```
+
 ### 从打包产物安装
 
 ```bash
@@ -55,7 +92,7 @@ pi install ./pi-statusline-0.1.0.tgz
 pi install ./pi-statusline
 ```
 
-### 临时加载（不写入 settings）
+### 临时加载本地目录（不写入 settings）
 
 ```bash
 pi -e ./pi-statusline
@@ -67,7 +104,7 @@ pi -e ./pi-statusline
 pi install npm:pi-statusline
 ```
 
-安装后启动 pi 即可生效；执行 `/reload` 可热重载扩展。卸载使用：
+安装后启动 pi 即可生效；执行 `/reload` 可热重载扩展。卸载本地目录或 npm 包：
 
 ```bash
 pi remove pi-statusline
