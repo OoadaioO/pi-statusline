@@ -14,6 +14,7 @@ pi 扩展：在状态栏显示当前会话的轮次/步骤与输出速度，并�
 ```
 pi-statusline/
 ├── package.json          # pi 扩展清单与脚本
+├── CHANGELOG.md          # 更新日志，pi 更新后自动展示
 ├── tsconfig.json
 ├── src/
 │   ├── index.ts          # 扩展工厂，注册事件、/speed 和 footer
@@ -39,7 +40,23 @@ npm test
 npm pack
 ```
 
-会在当前目录生成 `pi-statusline-<version>.tgz`，包含 `src/`、`package.json`、`tsconfig.json` 等文件；`node_modules/`、`.git/` 不会被打入包内。
+会在当前目录生成 `pi-statusline-<version>.tgz`，包含 `src/`、`package.json`、`tsconfig.json`、`CHANGELOG.md` 等文件；`node_modules/`、`.git/` 不会被打入包内。
+
+## 发布
+
+pi 内置了包更新日志展示：包更新后的下一次全新启动，pi 会读取包根目录的 `CHANGELOG.md`，把比上次看到的版本更新的条目显示在 **Extension Updates** 区域。要让远程更新的用户看到日志，每次发版做三件事：
+
+1. 在 `CHANGELOG.md` 顶部加一个版本条目，标题格式必须是 `## [x.y.z]` 或 `## x.y.z - YYYY-MM-DD`。
+2. 同步递增 `package.json` 的 `version`。pi 按这个字段比对，git 包只有它变大才会显示日志。
+3. 提交并打 tag 推送，例如 `git tag v0.2.0 && git push origin main --tags`。
+
+注意事项：
+
+- 首次安装只记录版本、不显示日志，所以日志从第二个版本开始才会出现。
+- 只在交互式 TUI 的全新启动时展示；`/reload`、恢复或继续已有会话（`pi -c` / `pi -r`）不会显示。
+- `/changelog` 只展示 pi 自身的日志，不包含扩展包的日志。
+- 设置 `collapseChangelog: true` 会压缩成一行，例如 `Updated pi-statusline to v0.2.0.`。
+- 日志文件默认读包根的 `CHANGELOG.md`；放在别处时在 `package.json` 里用 `pi.changelogPath` 指定包内路径。
 
 ## 安装
 
