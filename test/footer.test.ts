@@ -96,7 +96,7 @@ describe("StatsFooter", () => {
 		expect(lines[1]).toContain("CH31.3%");
 		expect(lines[1]).toContain("$0.250");
 		expect(lines[1]).toContain("50.0%/100k");
-		expect(lines[1]).toContain("4轮8步 · 50 tok/s");
+		expect(lines[1]).toContain("4/8(R/S)·50tok/s");
 		expect(lines[1]).toContain("(test-provider) test-model • high");
 		expect(lines[2]).toBe("first second");
 	});
@@ -139,11 +139,11 @@ describe("StatsFooter", () => {
 		expect(lines).toHaveLength(2);
 		expect(lines[0]).toBe("/tmp");
 		expect(lines[1]).toContain("?/0");
-		expect(lines[1]).toContain("4轮8步 · 50 tok/s");
+		expect(lines[1]).toContain("4/8(R/S)·50tok/s");
 		expect(lines[1]).toContain("no-model");
 
 		const noTpsLines = new StatsFooter(ctx, makeTheme(), footerData, { requestRender: () => {} }, () => ({ ...snapshot, tps: null })).render(120);
-		expect(noTpsLines[1]).toContain("4轮8步 · — tok/s");
+		expect(noTpsLines[1]).toContain("4/8(R/S)·—tok/s");
 	});
 
 	it("truncates every line to the requested width", () => {

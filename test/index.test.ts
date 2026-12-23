@@ -90,7 +90,7 @@ describe("pi-statusline extension", () => {
 		});
 		await harness.emit("before_agent_start");
 		await harness.emit("turn_start", { turnIndex: 0, timestamp: 100 });
-		expect(component?.render(80)[1]).toContain("1轮1步");
+		expect(component?.render(80)[1]).toContain("1/1(R/S)");
 		await harness.emit("session_shutdown");
 		expect(harness.footerFactories).toHaveLength(2);
 		expect(harness.footerFactories[1]).toBeUndefined();

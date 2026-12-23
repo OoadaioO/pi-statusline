@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatDurationParts, formatFooterSummary, formatFooterTps, formatSpeedReport, formatTps, formatTtft } from "../src/format.ts";
+import { formatDuration, formatFooterSummary, formatFooterTps, formatSpeedReport, formatTps, formatTtft } from "../src/format.ts";
 import type { StatsSnapshot } from "../src/stats.ts";
 
 const base: StatsSnapshot = {
@@ -20,14 +20,17 @@ const base: StatsSnapshot = {
 
 describe("format", () => {
 	it("formats durations as HH:MM:SS", () => {
-		expect(formatDurationParts(3_661_000)).toBe("01:01:01");
-		expect(formatDurationParts(-10)).toBe("00:00:00");
+		expect(formatDuration(3_661_000)).toBe("1h1m1s");
+		expect(formatDuration(125_000)).toBe("2m5s");
+		expect(formatDuration(12_000)).toBe("12s");
+		expect(formatDuration(-10)).toBe("0s");
+		expect(formatDuration(0)).toBe("0s");
 	});
 
 	it("formats footer summary and placeholders", () => {
-		expect(formatFooterSummary(base)).toBe("4轮8步 · 50 tok/s");
-		expect(formatFooterTps(null)).toBe("— tok/s");
-		expect(formatFooterSummary({ ...base, tps: 50.6 })).toBe("4轮8步 · 51 tok/s");
+		expect(formatFooterSummary(base)).toBe("4/8(R/S)·50tok/s");
+		expect(formatFooterTps(null)).toBe("—tok/s");
+		expect(formatFooterSummary({ ...base, tps: 50.6 })).toBe("4/8(R/S)·51tok/s");
 	});
 
 	it("formats the speed report", () => {
@@ -36,8 +39,8 @@ describe("format", () => {
 			[
 				"会话统计",
 				"轮次/步骤：4轮8步",
-				"模型用时：01:01:01",
-				"工具调用用时：00:02:05",
+				"模型用时：1h1m1s",
+				"工具调用用时：2m5s",
 				"首 token 平均（TTFT）：1.50 秒",
 				"输出速度（TPS）：50.00 tok/s",
 				"累计输出 token：400",
